@@ -11,8 +11,8 @@ contract CredentialRegistry is AccessControl, Pausable {
     // role for universities
     bytes32 public constant ISSUER_ROLE = keccak256("ISSUER_ROLE");
 
-    event IssuerAdded(address issuer);
-    event IssuerRemoved(address issuer);
+    event IssuerAdded(address indexed issuer);
+    event IssuerRemoved(address indexed issuer);
 
     // deployer becomes the admin
     constructor() {

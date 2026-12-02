@@ -1,0 +1,93 @@
+'npx hardhat clean' running (wd: C:\Users\Tornado\Desktop\rana sami\CYB433-CredentialRegistry)
+'npx hardhat clean --global' running (wd: C:\Users\Tornado\Desktop\rana sami\CYB433-CredentialRegistry)
+Problem executing hardhat: ◇ injected env (0) from .env
+◇ injected env (0) from .env
+
+'npx hardhat compile --force' running (wd: C:\Users\Tornado\Desktop\rana sami\CYB433-CredentialRegistry)
+INFO:Detectors:
+Detector: incorrect-equality
+CredentialRegistry.getCredential(bytes32) (contracts/CredentialRegistry.sol#138-146) uses a dangerous strict equality:
+	- c.status == Status.None (contracts/CredentialRegistry.sol#144)
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#174-188) uses a dangerous strict equality:
+	- status == Status.Active && c.expiresAt != 0 && block.timestamp >= c.expiresAt (contracts/CredentialRegistry.sol#183)
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#174-188) uses a dangerous strict equality:
+	- (status == Status.Active,status,c.issuer,c.expiresAt) (contracts/CredentialRegistry.sol#187)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+INFO:Detectors:
+Detector: timestamp
+CredentialRegistry.issueCredential(bytes32,uint40) (contracts/CredentialRegistry.sol#100-135) uses timestamp for comparisons
+	Dangerous comparisons:
+	- expiresAt != 0 && expiresAt <= block.timestamp (contracts/CredentialRegistry.sol#115)
+CredentialRegistry.getCredential(bytes32) (contracts/CredentialRegistry.sol#138-146) uses timestamp for comparisons
+	Dangerous comparisons:
+	- c.status == Status.None (contracts/CredentialRegistry.sol#144)
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#174-188) uses timestamp for comparisons
+	Dangerous comparisons:
+	- status == Status.Active && c.expiresAt != 0 && block.timestamp >= c.expiresAt (contracts/CredentialRegistry.sol#183)
+	- (status == Status.Active,status,c.issuer,c.expiresAt) (contracts/CredentialRegistry.sol#187)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: pragma
+4 different versions of Solidity are used:
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- Version constraint >=0.8.4 is used by:
+		->=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+	- Version constraint >=0.4.16 is used by:
+		->=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+	- Version constraint ^0.8.24 is used by:
+		-^0.8.24 (contracts/CredentialRegistry.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+INFO:Detectors:
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- DataLocationChangeInInternalOverride
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- SignedImmutables.
+It is used by:
+	- >=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- DirtyBytesArrayToStorage
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching
+	- EmptyByteArrayCopy
+	- DynamicArrayCleanup
+	- ImplicitConstructorCallvalueCheck
+	- TupleAssignmentMultiStackSlotComponents
+	- MemoryArrayCreationOverflow
+	- privateCanBeOverridden
+	- SignedArrayStorageCopy
+	- ABIEncoderV2StorageArrayWithMultiSlotElement
+	- DynamicConstructorArgumentsClippedABIV2
+	- UninitializedFunctionPointerInConstructor_0.4.x
+	- IncorrectEventSignatureInLibraries_0.4.x
+	- ExpExponentCleanup
+	- NestedArrayFunctionCallDecoder
+	- ZeroFunctionSelector.
+It is used by:
+	- >=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Detector: unindexed-event-address
+Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+Event CredentialRegistry.IssuerAdded(address) (contracts/CredentialRegistry.sol#14) has address parameters but no indexed parameters
+Event CredentialRegistry.IssuerRemoved(address) (contracts/CredentialRegistry.sol#15) has address parameters but no indexed parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+INFO:Slither:. analyzed (7 contracts with 102 detectors), 14 result(s) found
