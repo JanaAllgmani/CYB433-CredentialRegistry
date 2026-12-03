@@ -1,0 +1,148 @@
+﻿'npx hardhat clean' running (wd: C:\Users\masda\CYB433-CredentialRegistry)
+'npx hardhat clean --global' running (wd: C:\Users\masda\CYB433-CredentialRegistry)
+slither : --- Logging error ---
+At line:1 char:1
++ slither . 2>&1 | Out-File -Encoding utf8 audit/slither-post-optimizat ...
++ ~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (--- Logging error ---:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Traceback (most recent call last):
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\logging\__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\colorama\ansitowin32.py", line 47, in write
+    self.__convertor.write(text)
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\colorama\ansitowin32.py", line 177, in write
+    self.write_and_convert(text)
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\colorama\ansitowin32.py", line 205, in 
+write_and_convert
+    self.write_plain_text(text, cursor, len(text))
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\colorama\ansitowin32.py", line 210, in 
+write_plain_text
+    self.wrapped.write(text[start:end])
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1256.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u25c7' in position 27: character maps to <undefined>
+Call stack:
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Scripts\slither.exe\__main__.py", line 5, in <module>
+    sys.exit(main())
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\slither\__main__.py", line 815, in main
+    main_impl(all_detector_classes=detectors, all_printer_classes=printers)
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\slither\__main__.py", line 936, in main_impl
+    ) = process_all(filename, args, detector_classes, printer_classes)
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\slither\__main__.py", line 100, in process_all
+    compilations = compile_all(target, **vars(args))
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\crytic_compile\crytic_compile.py", line 870, in 
+compile_all
+    compilations.append(CryticCompile(target, **kwargs))
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\crytic_compile\crytic_compile.py", line 279, in 
+__init__
+    self._compile(**kwargs)
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\crytic_compile\crytic_compile.py", line 725, in 
+_compile
+    self._platform.compile(self, **kwargs)
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\crytic_compile\platform\hardhat.py", line 213, in 
+compile
+    detected_paths = self._get_hardhat_paths(base_cmd, kwargs)
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\crytic_compile\platform\hardhat.py", line 336, in 
+_get_hardhat_paths
+    config_str = self._run_hardhat_console(base_cmd, print_paths)
+  File "C:\Users\masda\AppData\Local\Programs\Python\Python312\Lib\site-packages\crytic_compile\platform\hardhat.py", line 381, in 
+_run_hardhat_console
+    LOGGER.info("Problem executing hardhat: %s", stderr)
+Message: 'Problem executing hardhat: %s'
+Arguments: ('\u25c7 injected env (3) from .env\n\u25c7 injected env (0) from .env\n',)
+'npx hardhat compile --force' running (wd: C:\Users\masda\CYB433-CredentialRegistry)
+INFO:Detectors:
+Detector: incorrect-equality
+CredentialRegistry.getCredential(bytes32) (contracts/CredentialRegistry.sol#128-140) uses a dangerous strict equality:
+	- c.status == Status.None (contracts/CredentialRegistry.sol#135)
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#175-198) uses a dangerous strict equality:
+	- status == Status.Active && c.expiresAt != 0 && block.timestamp >= c.expiresAt (contracts/CredentialRegistry.sol#190-192)
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#175-198) uses a dangerous strict equality:
+	- (status == Status.Active,status,c.issuer,c.expiresAt) (contracts/CredentialRegistry.sol#197)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+INFO:Detectors:
+Detector: timestamp
+CredentialRegistry.issueCredential(bytes32,uint40) (contracts/CredentialRegistry.sol#92-126) uses timestamp for comparisons
+	Dangerous comparisons:
+	- expiresAt != 0 && expiresAt <= block.timestamp (contracts/CredentialRegistry.sol#103)
+CredentialRegistry.getCredential(bytes32) (contracts/CredentialRegistry.sol#128-140) uses timestamp for comparisons
+	Dangerous comparisons:
+	- c.status == Status.None (contracts/CredentialRegistry.sol#135)
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#175-198) uses timestamp for comparisons
+	Dangerous comparisons:
+	- status == Status.Active && c.expiresAt != 0 && block.timestamp >= c.expiresAt (contracts/CredentialRegistry.sol#190-192)
+	- (status == Status.Active,status,c.issuer,c.expiresAt) (contracts/CredentialRegistry.sol#197)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: pragma
+4 different versions of Solidity are used:
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- Version constraint >=0.8.4 is used by:
+		->=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+	- Version constraint >=0.4.16 is used by:
+		->=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+	- Version constraint ^0.8.24 is used by:
+		-^0.8.24 (contracts/CredentialRegistry.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+INFO:Detectors:
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- DataLocationChangeInInternalOverride
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- SignedImmutables.
+It is used by:
+	- >=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- DirtyBytesArrayToStorage
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching
+	- EmptyByteArrayCopy
+	- DynamicArrayCleanup
+	- ImplicitConstructorCallvalueCheck
+	- TupleAssignmentMultiStackSlotComponents
+	- MemoryArrayCreationOverflow
+	- privateCanBeOverridden
+	- SignedArrayStorageCopy
+	- ABIEncoderV2StorageArrayWithMultiSlotElement
+	- DynamicConstructorArgumentsClippedABIV2
+	- UninitializedFunctionPointerInConstructor_0.4.x
+	- IncorrectEventSignatureInLibraries_0.4.x
+	- ExpExponentCleanup
+	- NestedArrayFunctionCallDecoder
+	- ZeroFunctionSelector.
+It is used by:
+	- >=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Detector: unindexed-event-address
+Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed 
+parameters
+Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed 
+parameters
+Event CredentialRegistry.IssuerAdded(address) (contracts/CredentialRegistry.sol#17) has address parameters but no indexed parameters
+Event CredentialRegistry.IssuerRemoved(address) (contracts/CredentialRegistry.sol#18) has address parameters but no indexed 
+parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+INFO:Slither:. analyzed (7 contracts with 102 detectors), 14 result(s) found
