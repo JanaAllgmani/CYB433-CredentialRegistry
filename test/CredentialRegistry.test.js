@@ -58,7 +58,7 @@ describe("CredentialRegistry", function () {
 
         await expect(
             registry.connect(admin).addIssuer(ethers.ZeroAddress)
-        ).to.be.revertedWith("Invalid address");
+        ).to.be.revertedWithCustomError(registry, "InvalidAddress");
     });
 
     // Test 05: Duplicate issuer
@@ -69,7 +69,7 @@ describe("CredentialRegistry", function () {
 
         await expect(
             registry.connect(admin).addIssuer(issuer.address)
-        ).to.be.revertedWith("Already an issuer");
+        ).to.be.revertedWithCustomError(registry, "AlreadyAnIssuer");
     });
 
     // Test 06: Remove unregistered issuer
@@ -78,7 +78,7 @@ describe("CredentialRegistry", function () {
 
         await expect(
             registry.connect(admin).removeIssuer(issuer.address)
-        ).to.be.revertedWith("Not an issuer");
+        ).to.be.revertedWithCustomError(registry, "NotAnIssuer");
     });
 
     
