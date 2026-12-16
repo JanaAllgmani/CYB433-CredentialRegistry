@@ -1,13 +1,58 @@
-# Sample Hardhat Project
+# Academic Credentials Registry
 
-This project demonstrates a basic Hardhat use case. It comes with a sample contract, a test for that contract, and a Hardhat Ignition module that deploys that contract.
+CYB433 Blockchain Technologies project - Taibah University
+Group G3 - Section F1
 
-Try running some of the following tasks:
+This project is a smart contract that lets universities issue and revoke degrees on the blockchain. Anyone can check if a degree is real. We only save a hash of the degree, not the student's personal data.
 
-```shell
-npx hardhat help
-npx hardhat test
-REPORT_GAS=true npx hardhat test
-npx hardhat node
-npx hardhat ignition deploy ./ignition/modules/Lock.js
+## Team Members
+
+| Name | Student ID | Part |
+| --- | --- | --- |
+| Jana Talal Allgmani (Leader) | 4455326 | Setup and roles |
+| Dalal Mohammed Alamri | 4451840 | Issuing |
+| Nouf Abdullah Alsuhaimi | 4455538 | Revoke and verify |
+| Layan Hajij Aljohani | 4455421 | Testing |
+| Rana Sami Althagafi | 4456421 | Security audit |
+| Rand Khalid Alshiha | 4456472 | Gas and deployment |
+
+## Contract
+
+- Network: Sepolia
+- Address: ADDRESS_HERE
+- Etherscan: https://sepolia.etherscan.io/address/ADDRESS_HERE#code
+
+## How to Run
+
+1. Download the project:
+
+```
+git clone https://github.com/JanaAllgmani/CYB433-CredentialRegistry.git
+cd CYB433-CredentialRegistry
+```
+
+2. Install the packages:
+
+```
+npm install
+```
+
+3. Run the tests:
+
+```
+npm test
+```
+
+4. Check the coverage:
+
+```
+npm run coverage
+```
+
+## Deploy
+
+To deploy, make a `.env` file like `.env.example` and add your keys. Then run:
+
+```
+npx hardhat run scripts/deploy.js --network sepolia
 ```
