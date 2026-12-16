@@ -81,29 +81,29 @@ describe("CredentialRegistry", function () {
         ).to.be.revertedWithCustomError(registry, "NotAnIssuer");
     });
 
-    
     // Test 07: Administrative access control
-it("Should restrict administrative operations to admins", async function () {
-    const { registry, issuer, user } = await loadFixture(deployRegistryFixture);
+    it("Should restrict administrative operations to admins", async function () {
+        const { registry, issuer, user } = await loadFixture(deployRegistryFixture);
 
-    const adminRole = await registry.DEFAULT_ADMIN_ROLE();
+        const adminRole = await registry.DEFAULT_ADMIN_ROLE();
 
-    await expect(registry.connect(user).addIssuer(issuer.address))
-        .to.be.revertedWithCustomError(registry, "AccessControlUnauthorizedAccount")
-        .withArgs(user.address, adminRole);
+        await expect(registry.connect(user).addIssuer(issuer.address))
+            .to.be.revertedWithCustomError(registry, "AccessControlUnauthorizedAccount")
+            .withArgs(user.address, adminRole);
 
-    await expect(registry.connect(user).removeIssuer(issuer.address))
-        .to.be.revertedWithCustomError(registry, "AccessControlUnauthorizedAccount")
-        .withArgs(user.address, adminRole);
+        await expect(registry.connect(user).removeIssuer(issuer.address))
+            .to.be.revertedWithCustomError(registry, "AccessControlUnauthorizedAccount")
+            .withArgs(user.address, adminRole);
 
-    await expect(registry.connect(user).pause())
-        .to.be.revertedWithCustomError(registry, "AccessControlUnauthorizedAccount")
-        .withArgs(user.address, adminRole);
+        await expect(registry.connect(user).pause())
+            .to.be.revertedWithCustomError(registry, "AccessControlUnauthorizedAccount")
+            .withArgs(user.address, adminRole);
 
-    await expect(registry.connect(user).unpause())
-        .to.be.revertedWithCustomError(registry, "AccessControlUnauthorizedAccount")
-        .withArgs(user.address, adminRole);
-});
+        await expect(registry.connect(user).unpause())
+            .to.be.revertedWithCustomError(registry, "AccessControlUnauthorizedAccount")
+            .withArgs(user.address, adminRole);
+    });
+
     // Test 08: Issue credential
     it("Should issue and store a credential correctly", async function () {
         const { registry, admin, issuer } = await loadFixture(deployRegistryFixture);
@@ -169,19 +169,19 @@ it("Should restrict administrative operations to admins", async function () {
         ).withArgs(pastTime);
     });
 
-   // Test 12: Issuer authorization
-it("Should reject credential issuance by unauthorized users", async function () {
-    const { registry, user } = await loadFixture(deployRegistryFixture);
+    // Test 12: Issuer authorization
+    it("Should reject credential issuance by unauthorized users", async function () {
+        const { registry, user } = await loadFixture(deployRegistryFixture);
 
-    const issuerRole = await registry.ISSUER_ROLE();
-    const credentialHash = ethers.id("Unauthorized Credential");
+        const issuerRole = await registry.ISSUER_ROLE();
+        const credentialHash = ethers.id("Unauthorized Credential");
 
-    await expect(
-        registry.connect(user).issueCredential(credentialHash, 0)
-    ).to.be.revertedWithCustomError(
-        registry, "AccessControlUnauthorizedAccount"
-    ).withArgs(user.address, issuerRole);
-});
+        await expect(
+            registry.connect(user).issueCredential(credentialHash, 0)
+        ).to.be.revertedWithCustomError(
+            registry, "AccessControlUnauthorizedAccount"
+        ).withArgs(user.address, issuerRole);
+    });
 
     // Test 13: Verify credentials
     it("Should verify active and nonexistent credentials correctly", async function () {
@@ -285,39 +285,62 @@ it("Should reject credential issuance by unauthorized users", async function () 
     });
 
     // Test 17: Pause and unpause
-    
-it("Should enforce pause and resume operations", async function () {
-    const { registry, admin, issuer } = await loadFixture(deployRegistryFixture);
+    it("Should enforce pause and resume operations", async function () {
+        const { registry, admin, issuer } = await loadFixture(deployRegistryFixture);
 
-    await registry.connect(admin).addIssuer(issuer.address);
+        await registry.connect(admin).addIssuer(issuer.address);
 
-    const hash = ethers.id("Credential 17");
-    const newHash = ethers.id("New Credential 17");
-    const reason = ethers.id("Revocation reason");
+        const hash = ethers.id("Credential 17");
+        const newHash = ethers.id("New Credential 17");
+        const reason = ethers.id("Revocation reason");
 
-    await registry.connect(issuer).issueCredential(hash, 0);
+        await registry.connect(issuer).issueCredential(hash, 0);
 
-    await expect(registry.connect(admin).pause())
-        .to.emit(registry, "Paused");
+        await expect(registry.connect(admin).pause())
+            .to.emit(registry, "Paused");
 
-    expect(await registry.paused()).to.equal(true);
+        expect(await registry.paused()).to.equal(true);
 
-    await expect(
-        registry.connect(issuer).issueCredential(newHash, 0)
-    ).to.be.revertedWithCustomError(registry, "EnforcedPause");
+        await expect(
+            registry.connect(issuer).issueCredential(newHash, 0)
+        ).to.be.revertedWithCustomError(registry, "EnforcedPause");
 
-    await expect(
-        registry.connect(issuer).revokeCredential(hash, reason)
-    ).to.be.revertedWithCustomError(registry, "EnforcedPause");
+        await expect(
+            registry.connect(issuer).revokeCredential(hash, reason)
+        ).to.be.revertedWithCustomError(registry, "EnforcedPause");
 
-    await expect(registry.connect(admin).unpause())
-        .to.emit(registry, "Unpaused");
+        await expect(registry.connect(admin).unpause())
+            .to.emit(registry, "Unpaused");
 
-    expect(await registry.paused()).to.equal(false);
+        expect(await registry.paused()).to.equal(false);
 
-    await expect(
-        registry.connect(issuer).issueCredential(newHash, 0)
-    ).to.emit(registry, "CredentialIssued");
-});
+        await expect(
+            registry.connect(issuer).issueCredential(newHash, 0)
+        ).to.emit(registry, "CredentialIssued");
+    });
+
+    // Test 18: Revocation by a different issuer
+    it("Should reject revocation by a different authorized issuer", async function () {
+        const { registry, admin, issuer, issuer2 } =
+            await loadFixture(deployRegistryFixture);
+
+        await registry.connect(admin).addIssuer(issuer.address);
+        await registry.connect(admin).addIssuer(issuer2.address);
+
+        const credentialHash = ethers.id("Academic Credential 08");
+        const reasonHash = ethers.id("Revocation reason");
+
+        await registry.connect(issuer).issueCredential(credentialHash, 0);
+
+        await expect(
+            registry.connect(issuer2).revokeCredential(credentialHash, reasonHash)
+        ).to.be.revertedWithCustomError(registry, "NotOriginalIssuer");
+
+        const result = await registry.verifyCredential(credentialHash);
+
+        expect(result.isValid).to.equal(true);
+        expect(result.status).to.equal(1n);
+        expect(result.issuer).to.equal(issuer.address);
+    });
 
 });
