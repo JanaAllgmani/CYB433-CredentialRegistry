@@ -1,30 +1,21 @@
-'npx hardhat clean' running (wd: C:\Users\Tornado\Desktop\rana sami\CYB433-CredentialRegistry)
-'npx hardhat clean --global' running (wd: C:\Users\Tornado\Desktop\rana sami\CYB433-CredentialRegistry)
+'npx hardhat clean' running (wd: C:\Users\Tornado\Desktop\HW\WB\rana sami\V2\CYB433-CredentialRegistry-main)
+'npx hardhat clean --global' running (wd: C:\Users\Tornado\Desktop\HW\WB\rana sami\V2\CYB433-CredentialRegistry-main)
 Problem executing hardhat: ◇ injected env (0) from .env
 ◇ injected env (0) from .env
 
-'npx hardhat compile --force' running (wd: C:\Users\Tornado\Desktop\rana sami\CYB433-CredentialRegistry)
-INFO:Detectors:
-Detector: incorrect-equality
-CredentialRegistry.getCredential(bytes32) (contracts/CredentialRegistry.sol#138-146) uses a dangerous strict equality:
-	- c.status == Status.None (contracts/CredentialRegistry.sol#144)
-CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#174-188) uses a dangerous strict equality:
-	- status == Status.Active && c.expiresAt != 0 && block.timestamp >= c.expiresAt (contracts/CredentialRegistry.sol#183)
-CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#174-188) uses a dangerous strict equality:
-	- (status == Status.Active,status,c.issuer,c.expiresAt) (contracts/CredentialRegistry.sol#187)
-Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+'npx hardhat compile --force' running (wd: C:\Users\Tornado\Desktop\HW\WB\rana sami\V2\CYB433-CredentialRegistry-main)
 INFO:Detectors:
 Detector: timestamp
-CredentialRegistry.issueCredential(bytes32,uint40) (contracts/CredentialRegistry.sol#100-135) uses timestamp for comparisons
+CredentialRegistry.issueCredential(bytes32,uint40) (contracts/CredentialRegistry.sol#92-126) uses timestamp for comparisons
 	Dangerous comparisons:
-	- expiresAt != 0 && expiresAt <= block.timestamp (contracts/CredentialRegistry.sol#115)
-CredentialRegistry.getCredential(bytes32) (contracts/CredentialRegistry.sol#138-146) uses timestamp for comparisons
+	- expiresAt != 0 && expiresAt <= block.timestamp (contracts/CredentialRegistry.sol#103)
+CredentialRegistry.getCredential(bytes32) (contracts/CredentialRegistry.sol#128-142) uses timestamp for comparisons
 	Dangerous comparisons:
-	- c.status == Status.None (contracts/CredentialRegistry.sol#144)
-CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#174-188) uses timestamp for comparisons
+	- c.status == Status.None (contracts/CredentialRegistry.sol#137)
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#177-200) uses timestamp for comparisons
 	Dangerous comparisons:
-	- status == Status.Active && c.expiresAt != 0 && block.timestamp >= c.expiresAt (contracts/CredentialRegistry.sol#183)
-	- (status == Status.Active,status,c.issuer,c.expiresAt) (contracts/CredentialRegistry.sol#187)
+	- status == Status.Active && c.expiresAt != 0 && block.timestamp >= c.expiresAt (contracts/CredentialRegistry.sol#193)
+	- (status == Status.Active,status,c.issuer,c.expiresAt) (contracts/CredentialRegistry.sol#199)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
 INFO:Detectors:
 Detector: pragma
@@ -88,4 +79,4 @@ Detector: unindexed-event-address
 Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
 Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
-INFO:Slither:. analyzed (7 contracts with 102 detectors), 12 result(s) found
+INFO:Slither:. analyzed (7 contracts with 102 detectors), 9 result(s) found
