@@ -1,4 +1,4 @@
-﻿'npx hardhat clean' running (wd: C:\Users\masda\CYB433-CredentialRegistry)
+'npx hardhat clean' running (wd: C:\Users\masda\CYB433-CredentialRegistry)
 'npx hardhat clean --global' running (wd: C:\Users\masda\CYB433-CredentialRegistry)
 slither : --- Logging error ---
 At line:1 char:1
