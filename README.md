@@ -19,9 +19,8 @@ This project is a smart contract that lets universities issue and revoke degrees
 ## Contract
 
 - Network: Sepolia
-- Address: ADDRESS_HERE
-- Etherscan: https://sepolia.etherscan.io/address/ADDRESS_HERE#code
-
+- Address:  `0xfc5Da409154B8D0CbB7f7bf6d9ECB8077D88884a`
+- Etherscan: [Verified contract on Sepolia](https://sepolia.etherscan.io/address/0xfc5Da409154B8D0CbB7f7bf6d9ECB8077D88884a#code)
 ## How to Run
 
 1. Download the project:
