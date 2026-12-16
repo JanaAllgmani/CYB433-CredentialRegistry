@@ -14,8 +14,8 @@ contract CredentialRegistry is AccessControl, Pausable {
     error AlreadyAnIssuer();
     error NotAnIssuer();
 
-    event IssuerAdded(address issuer);
-    event IssuerRemoved(address issuer);
+    event IssuerAdded(address indexed issuer);
+    event IssuerRemoved(address indexed issuer);
 
     constructor() {
         _grantRole(DEFAULT_ADMIN_ROLE, msg.sender);
@@ -132,6 +132,8 @@ contract CredentialRegistry is AccessControl, Pausable {
     {
         Credential memory c = _credentials[credentialHash];
 
+        // Status.None is a fixed enum value used to identify an unknown credential.
+        // slither-disable-next-line incorrect-equality
         if (c.status == Status.None) {
             revert CredentialNotFound(credentialHash);
         }
@@ -186,14 +188,14 @@ contract CredentialRegistry is AccessControl, Pausable {
 
         status = c.status;
 
-        if (
-            status == Status.Active &&
-            c.expiresAt != 0 &&
-            block.timestamp >= c.expiresAt
-        ) {
+        // The enum check is exact; the expiry comparison remains a time range check.
+        // slither-disable-next-line incorrect-equality
+        if (status == Status.Active && c.expiresAt != 0 && block.timestamp >= c.expiresAt) {
             status = Status.Expired;
         }
 
+        // Only the fixed Active enum state indicates a valid credential.
+        // slither-disable-next-line incorrect-equality
         return (status == Status.Active, status, c.issuer, c.expiresAt);
     }
 }
